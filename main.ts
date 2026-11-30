@@ -11,5 +11,10 @@ const ENTRY =
 const outDir = process.env.OUTPUT_DIR ?? "/output";
 const outFile = join(outDir, "entry.txt");
 
+// Gate guard: the entry must be 1-120 characters, not only whitespace.
+if (ENTRY.length < 1 || ENTRY.length > 120 || ENTRY.trim().length === 0) {
+  throw new Error(`entry is ${ENTRY.length} characters, must be 1-120`);
+}
+
 mkdirSync(dirname(outFile), { recursive: true });
 writeFileSync(outFile, ENTRY, "utf8");
